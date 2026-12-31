@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparador FPS - FPS-LAB</title>
+    <style>
+        body { background: #000; color: #0f0; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+ .container { max-width: 600px; width: 100%; border: 1px solid #0f0; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px #0f0; }
+        h1 { text-align: center; color: #0f0; text-transform: uppercase; }
+ .field { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input { width: 100%; padding: 10px; background: #111; color: #0f0; border: 1px solid #0f0; box-sizing: border-box; border-radius: 4px; }
+        button { background: #0f0; color: #000; padding: 12px 20px; border: none; cursor: pointer; font-weight: bold; margin-right: 10px; margin-top: 10px; border-radius: 4px; }
+        button:hover { background: #0a0; }
+        #result { margin-top: 20px; padding: 15px; border: 1px dashed #0f0; white-space: pre-wrap; background: #050505; }
+ .links { margin-top: 20px; text-align: center; }
+ .links a { color: #0f0; margin: 0 15px; text-decoration: none; border-bottom: 1px solid #0f0; font-weight: bold; }
+ .warning { font-size: 0.85em; color: #888; margin-top: 25px; text-align: justify; line-height: 1.4; border-top: 1px solid #333; padding-top: 10px; }
+ .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } }
+        @media print { .no-print { display: none; } body { background: #fff; color: #000; } .container { border: 1px solid #000; box-shadow: none; } input { border: 1px solid #ccc; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Comparador FPS-LAB</h1>
+        <div class="field">
+            <label>Alteração Testada:</label>
+            <input type="text" id="desc" placeholder="Ex: Undervolt GPU ou Novo Patch">
+        </div>
+        <div class="grid">
+            <div>
+                <h3>Antes</h3>
+                <div class="field"><label>FPS Médio*: </label><input type="number" id="fps_a" step="0.1" required min="0.1"></div>
+                <div class="field"><label>1% Low: </label><input type="number" id="low_a" step="0.1"></div>
+                <div class="field"><label>Temp GPU (°C): </label><input type="number" id="temp_a" step="1"></div>
+            </div>
+            <div>
+                <h3>Depois</h3>
+                <div class="field"><label>FPS Médio*: </label><input type="number" id="fps_d" step="0.1" required min="0"></div>
+                <div class="field"><label>1% Low: </label><input type="number" id="low_d" step="0.1"></div>
+                <div class="field"><label>Temp GPU (°C): </label><input type="number" id="temp_d" step="1"></div>
+            </div>
+        </div>
+        <p style="font-size: 0.8em;">* campos obrigatórios</p>
+        <div class="no-print">
+            <button onclick="calcular()">Calcular</button>
+            <button onclick="window.print()">Imprimir / Salvar PDF</button>
+        </div>
+        <div id="result"></div>
+        <div class="warning">
+            <strong>Aviso:</strong> Certifique-se de comparar exatamente o mesmo jogo, mapa, resolução e duração do teste. Uma única medição não é prova definitiva de causalidade; pequenas variações podem ser apenas ruído estatístico do sistema.
+        </div>
+        <div class="links no-print">
+            <a href="index.html">Início</a>
+            <a href="guia.html">Guia</a>
+        </div>
+    </div>
+
+    <script>
+        function calcular() {
+            const fA = parseFloat(document.getElementById('fps_a').value);
+            const fD = parseFloat(document.getElementById('fps_d').value);
+            const desc = document.getElementById('desc').value;
+            const lA = document.getElementById('low_a').value;
+            const lD = document.getElementById('low_d').value;
+            const tA = document.getElementById('temp_a').value;
+            const tD = document.getElementById('temp_d').value;
+
+            const resDiv = document.getElementById('result');
+            resDiv.textContent = "";
+
+            if (isNaN(fA) || fA <= 0 || isNaN(fD) || fD < 0) {
+                resDiv.textContent = "Erro: Preencha os campos obrigatórios corretamente (FPS Médio Antes > 0).";
+                return;
+            }
+
+            const delta = fD - fA;
+            const pct = (delta / fA) * 100;
+            const fmt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+
+            let output = "RELATÓRIO DE COMPARAÇÃO FPS-LAB ";
+            output += "=============================== ";
+            if(desc) output += "TESTE: " + desc + " ";
+            output += "------------------------------- ";
+            output += "FPS MÉDIO: " + fmt.format(fA) + " -> " + fmt.format(fD) + " FPS ";
+            output += "VARIAÇÃO: " + (delta > 0 ? "+" : "") + fmt.format(delta) + " FPS (" + (pct > 0 ? "+" : "") + fmt.format(pct) + "%) ";
+
+            if (lA !== "" && lD !== "") {
+                const lowA = parseFloat(lA);
+                const lowD = parseFloat(lD);
+                output += "1% LOW: " + fmt.format(lowA) + " -> " + fmt.format(lowD) + " FPS ";
+            }
+            if (tA !== "" && tD !== "") {
+                output += "TEMP GPU: " + tA + "°C -> " + tD + "°C ";
+            }
+            output += "-------------------------------";
+
+            resDiv.textContent = output;
+        }
+    </script>
+</body>
+</html>
