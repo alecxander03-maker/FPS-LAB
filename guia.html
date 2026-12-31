@@ -1,0 +1,4 @@
+ (function(){var b=document.querySelectorAll('input[type=checkbox]'),K='fpslab-guia',s=[];try{s=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}b.forEach(function(x,i){if(s[i]){x.checked=true}});b.forEach(function(x){x.addEventListener('change',function(){var t=[];b.forEach(function(y){t.push(y.checked)});try{localStorage.setItem(K,JSON.stringify(t))}catch(e){}})});})();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
