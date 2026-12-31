@@ -1,10 +1,10 @@
-&lt;!DOCTYPE html>
-&lt;html lang="pt-BR">
-&lt;head>
-&lt;meta charset="UTF-8">
-&lt;meta name="viewport" content="width=device-width, initial-scale=1.0">
-&lt;title>FPS-LAB — Laboratório de Desempenho&lt;/title>
-&lt;style>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FPS-LAB — Laboratório de Desempenho</title>
+<style>
 /* === RESET & BASE === */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -305,172 +305,172 @@ section { padding: 2.5rem 1rem; }
 .hero-text h2 { font-size: 1.4rem; }
 .section-title { font-size: 1.5rem; }
 }
-&lt;/style>
-&lt;/head>
-&lt;body>
-&lt;!-- HEADER -->
-&lt;header>
-&lt;div class="logo-area">
-&lt;!-- Inline SVG Logo: Flask + Gear -->
-&lt;svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-&lt;!-- Gear -->
-&lt;g class="gear-anim" transform="translate(65, 20)">
-&lt;circle cx="0" cy="0" r="8" fill="none" stroke="#00ff41" stroke-width="2"/>
-&lt;line x1="0" y1="-11" x2="0" y2="-8" stroke="#00ff41" stroke-width="3"/>
-&lt;line x1="7.8" y1="-7.8" x2="5.6" y2="-5.6" stroke="#00ff41" stroke-width="3"/>
-&lt;line x1="11" y1="0" x2="8" y2="0" stroke="#00ff41" stroke-width="3"/>
-&lt;line x1="7.8" y1="7.8" x2="5.6" y2="5.6" stroke="#00ff41" stroke-width="3"/>
-&lt;line x1="0" y1="11" x2="0" y2="8" stroke="#00ff41" stroke-width="3"/>
-&lt;line x1="-7.8" y1="7.8" x2="-5.6" y2="5.6" stroke="#00ff41" stroke-width="3"/>
-&lt;line x1="-11" y1="0" x2="-8" y2="0" stroke="#00ff41" stroke-width="3"/>
-&lt;line x1="-7.8" y1="-7.8" x2="-5.6" y2="-5.6" stroke="#00ff41" stroke-width="3"/>
-&lt;/g>
-&lt;!-- Flask -->
-&lt;path d="M30 10 L30 40 L15 80 Q15 90 25 90 L55 90 Q65 90 65 80 L50 40 L50 10 Z" fill="none" stroke="#00ff41" stroke-width="2.5"/>
-&lt;path d="M25 10 L55 10" stroke="#00ff41" stroke-width="2.5" stroke-linecap="round"/>
-&lt;!-- Green liquid -->
-&lt;path class="liquid-anim" d="M20 65 Q40 58 60 65 L55 90 Q65 90 55 80 L25 80 Q15 90 25 90 Z" fill="#00ff41" opacity="0.6"/>
-&lt;!-- Bubbles -->
-&lt;circle class="bubble1" cx="35" cy="70" r="2" fill="#95d5b2" opacity="0.8"/>
-&lt;circle class="bubble2" cx="45" cy="65" r="1.5" fill="#95d5b2" opacity="0.8"/>
-&lt;circle class="bubble3" cx="40" cy="72" r="1.8" fill="#95d5b2" opacity="0.8"/>
-&lt;/svg>
-&lt;h1>FPS-LAB&lt;/h1>
-&lt;/div>
-&lt;nav>
-&lt;a href="#metodo">Método&lt;/a>
-&lt;a href="#categorias">Categorias&lt;/a>
-&lt;a href="#guia">Guia Grátis&lt;/a>
-&lt;a href="comparador.html">Comparador&lt;/a>
-&lt;/nav>
-&lt;/header>
-&lt;!-- HERO -->
-&lt;section class="hero">
-&lt;div class="hero-text">
-&lt;h2>Otimize seu PC ao máximo em Jogos&lt;/h2>
-&lt;p>Bem-vindo ao FPS-LAB — o seu laboratório de diagnóstico, teste e comparação de desempenho para jogos. Entendemos o que trava seu FPS e mostramos caminhos claros para melhorá-lo.&lt;/p>
-&lt;a href="#metodo" class="btn btn-primary">Conheça o Método&lt;/a>
-&lt;a href="guia.html" class="btn btn-outline">Guia Grátis&lt;/a>
-&lt;/div>
-&lt;!-- Large Animated Flask SVG -->
-&lt;div class="flask-container">
-&lt;svg width="220" height="280" viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg">
-&lt;!-- Flask body -->
-&lt;path d="M70 20 L70 110 L30 220 Q25 250 55 260 L165 260 Q195 250 190 220 L150 110 L150 20 Z" fill="none" stroke="#00ff41" stroke-width="3"/>
-&lt;!-- Flask neck top -->
-&lt;path d="M60 20 L160 20" stroke="#00ff41" stroke-width="4" stroke-linecap="round"/>
-&lt;!-- Green liquid with animation -->
-&lt;path class="liquid-anim" d="M40 180 Q110 160 180 180 L165 260 Q195 250 190 220 L150 110 L70 110 L30 220 Q25 250 55 260 Z" fill="#00ff41" opacity="0.45"/>
-&lt;path class="liquid-anim" d="M35 195 Q110 175 185 195 L165 260 Q195 250 190 220 L30 220 Q25 250 55 260 Z" fill="#00ff41" opacity="0.6"/>
-&lt;!-- Bubbles -->
-&lt;circle class="bubble1" cx="90" cy="200" r="4" fill="#95d5b2" opacity="0.7"/>
-&lt;circle class="bubble2" cx="130" cy="190" r="3" fill="#95d5b2" opacity="0.7"/>
-&lt;circle class="bubble3" cx="110" cy="210" r="5" fill="#95d5b2" opacity="0.7"/>
-&lt;circle class="bubble1" cx="75" cy="215" r="2.5" fill="#95d5b2" opacity="0.5"/>
-&lt;circle class="bubble2" cx="145" cy="205" r="3.5" fill="#95d5b2" opacity="0.5"/>
-&lt;!-- Gear -->
-&lt;g class="gear-anim" transform="translate(170, 50)">
-&lt;circle cx="0" cy="0" r="14" fill="none" stroke="#00ff41" stroke-width="2.5"/>
-&lt;circle cx="0" cy="0" r="6" fill="none" stroke="#00ff41" stroke-width="2"/>
-&lt;line x1="0" y1="-18" x2="0" y2="-14" stroke="#00ff41" stroke-width="4"/>
-&lt;line x1="12.7" y1="-12.7" x2="9.9" y2="-9.9" stroke="#00ff41" stroke-width="4"/>
-&lt;line x1="18" y1="0" x2="14" y2="0" stroke="#00ff41" stroke-width="4"/>
-&lt;line x1="12.7" y1="12.7" x2="9.9" y2="9.9" stroke="#00ff41" stroke-width="4"/>
-&lt;line x1="0" y1="18" x2="0" y2="14" stroke="#00ff41" stroke-width="4"/>
-&lt;line x1="-12.7" y1="12.7" x2="-9.9" y2="9.9" stroke="#00ff41" stroke-width="4"/>
-&lt;line x1="-18" y1="0" x2="-14" y2="0" stroke="#00ff41" stroke-width="4"/>
-&lt;line x1="-12.7" y1="-12.7" x2="-9.9" y2="-9.9" stroke="#00ff41" stroke-width="4"/>
-&lt;/g>
-&lt;/svg>
-&lt;/div>
-&lt;/section>
-&lt;!-- METHOD SECTION -->
-&lt;section id="metodo">
-&lt;h2 class="section-title">Nosso Método&lt;/h2>
-&lt;p class="section-subtitle">Três passos para entender e melhorar o desempenho do seu PC em jogos.&lt;/p>
-&lt;div class="method-grid">
-&lt;div class="method-card">
-&lt;div class="icon">🔬&lt;/div>
-&lt;h3>Diagnosticar&lt;/h3>
-&lt;p>Identificamos gargalos de hardware, configurações do Windows e fatores que limitam seu FPS. Análise completa do sistema antes de qualquer ajuste.&lt;/p>
-&lt;/div>
-&lt;div class="method-card">
-&lt;div class="icon">🧪&lt;/div>
-&lt;h3>Testar&lt;/h3>
-&lt;p>Realizamos benchmarks e testes práticos com cada configuração, medindo FPS real, latência e estabilidade em cenários de jogo.&lt;/p>
-&lt;/div>
-&lt;div class="method-card">
-&lt;div class="icon">📊&lt;/div>
-&lt;h3>Comparar&lt;/h3>
-&lt;p>Comparamos resultados lado a lado para mostrar qual ajuste realmente faz diferença, com dados claros e sem achismos.&lt;/p>
-&lt;/div>
-&lt;/div>
-&lt;/section>
-&lt;!-- CATEGORIES SECTION -->
-&lt;section id="categorias">
-&lt;h2 class="section-title">Categorias de Conteúdo&lt;/h2>
-&lt;p class="section-subtitle">Tudo o que você precisa para otimizar sua experiência em jogos.&lt;/p>
-&lt;div class="categories-grid">
-&lt;div class="category-card">
-&lt;h3>🖥️ Windows&lt;/h3>
-&lt;p>Configurações do Windows que impactam diretamente o desempenho: serviços, energia, privacidade, atualizações e otimizações do sistema.&lt;/p>
-&lt;/div>
-&lt;div class="category-card">
-&lt;h3>⚙️ Hardware&lt;/h3>
-&lt;p>Análise e dicas de hardware: CPU, GPU, RAM, armazenamento e periféricos. Entenda o que cada componente faz no desempenho do jogo.&lt;/p>
-&lt;/div>
-&lt;div class="category-card">
-&lt;h3>🎮 Configurações de Jogos&lt;/h3>
-&lt;p>Ajustes de gráficos e configurações dentro dos jogos para maximizar FPS sem sacrificar a qualidade visual desnecessariamente.&lt;/p>
-&lt;/div>
-&lt;div class="category-card">
-&lt;h3>📈 Testes&lt;/h3>
-&lt;p>Benchmarks, comparativos de hardware e análises de desempenho com metodologia transparente e resultados replicáveis.&lt;/p>
-&lt;/div>
-&lt;/div>
-&lt;/section>
-&lt;!-- TOOLS SECTION -->
-&lt;section class="tools-section">
-&lt;h2 class="section-title">Ferramentas FPS-LAB&lt;/h2>
-&lt;p class="section-subtitle">Acesse nossas ferramentas interativas para melhorar seu desempenho.&lt;/p>
-&lt;div class="tools-grid">
-&lt;div class="tool-card">
-&lt;div class="icon">📊&lt;/div>
-&lt;h3>Comparador de Hardware&lt;/h3>
-&lt;p>Compare desempenho entre diferentes componentes de hardware e encontre a melhor opção para seu setup.&lt;/p>
-&lt;a href="comparador.html" class="btn btn-primary">Abrir Comparador&lt;/a>
-&lt;/div>
-&lt;div class="tool-card">
-&lt;div class="icon">📘&lt;/div>
-&lt;h3>Guia de Otimização&lt;/h3>
-&lt;p>Acesse nosso guia completo com as melhores práticas para otimizar o FPS do seu PC.&lt;/p>
-&lt;a href="guia.html" class="btn btn-primary">Abrir Guia&lt;/a>
-&lt;/div>
-&lt;/div>
-&lt;/section>
-&lt;!-- FREE GUIDE SECTION -->
-&lt;section id="guia">
-&lt;div class="guide-section">
-&lt;h2>📘 Guia Grátis de Otimização&lt;/h2>
-&lt;p>Baixe nosso guia completo com as melhores práticas para melhorar o FPS no seu PC. Sem custo, sem pegadinha — conteúdo aberto para a comunidade.&lt;/p>
-&lt;ul class="guide-list">
-&lt;li>Checklist de configuração do Windows&lt;/li>
-&lt;li>Ajustes de BIOS e energia&lt;/li>
-&lt;li>Otimizações de driver de GPU&lt;/li>
-&lt;li>Configurações de jogos populares&lt;/li>
-&lt;li>Dicas de overclock seguro&lt;/li>
-&lt;/ul>
-&lt;a href="guia.html" class="btn btn-primary">Acessar Guia Grátis&lt;/a>
-&lt;/div>
-&lt;/section>
-&lt;!-- FOOTER -->
-&lt;footer>
-&lt;div class="footer-links">
-&lt;a href="comparador.html">Comparador&lt;/a>
-&lt;a href="guia.html">Guia Grátis&lt;/a>
-&lt;/div>
-&lt;p>&copy; 2026 FPS-LAB — Laboratório de Desempenho. Conteúdo aberto e gratuito.&lt;/p>
-&lt;p style="margin-top:0.5rem; font-size:0.85rem;">Este site não coleta dados, não exibe anúncios e não utiliza rastreamento.&lt;/p>
-&lt;/footer>
-&lt;/body>
-&lt;/html>
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header>
+<div class="logo-area">
+<!-- Inline SVG Logo: Flask + Gear -->
+<svg width="40" height="40" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<!-- Gear -->
+<g class="gear-anim" transform="translate(65, 20)">
+<circle cx="0" cy="0" r="8" fill="none" stroke="#00ff41" stroke-width="2"/>
+<line x1="0" y1="-11" x2="0" y2="-8" stroke="#00ff41" stroke-width="3"/>
+<line x1="7.8" y1="-7.8" x2="5.6" y2="-5.6" stroke="#00ff41" stroke-width="3"/>
+<line x1="11" y1="0" x2="8" y2="0" stroke="#00ff41" stroke-width="3"/>
+<line x1="7.8" y1="7.8" x2="5.6" y2="5.6" stroke="#00ff41" stroke-width="3"/>
+<line x1="0" y1="11" x2="0" y2="8" stroke="#00ff41" stroke-width="3"/>
+<line x1="-7.8" y1="7.8" x2="-5.6" y2="5.6" stroke="#00ff41" stroke-width="3"/>
+<line x1="-11" y1="0" x2="-8" y2="0" stroke="#00ff41" stroke-width="3"/>
+<line x1="-7.8" y1="-7.8" x2="-5.6" y2="-5.6" stroke="#00ff41" stroke-width="3"/>
+</g>
+<!-- Flask -->
+<path d="M30 10 L30 40 L15 80 Q15 90 25 90 L55 90 Q65 90 65 80 L50 40 L50 10 Z" fill="none" stroke="#00ff41" stroke-width="2.5"/>
+<path d="M25 10 L55 10" stroke="#00ff41" stroke-width="2.5" stroke-linecap="round"/>
+<!-- Green liquid -->
+<path class="liquid-anim" d="M20 65 Q40 58 60 65 L55 90 Q65 90 55 80 L25 80 Q15 90 25 90 Z" fill="#00ff41" opacity="0.6"/>
+<!-- Bubbles -->
+<circle class="bubble1" cx="35" cy="70" r="2" fill="#95d5b2" opacity="0.8"/>
+<circle class="bubble2" cx="45" cy="65" r="1.5" fill="#95d5b2" opacity="0.8"/>
+<circle class="bubble3" cx="40" cy="72" r="1.8" fill="#95d5b2" opacity="0.8"/>
+</svg>
+<h1>FPS-LAB</h1>
+</div>
+<nav>
+<a href="#metodo">Método</a>
+<a href="#categorias">Categorias</a>
+<a href="#guia">Guia Grátis</a>
+<a href="comparador.html">Comparador</a>
+</nav>
+</header>
+<!-- HERO -->
+<section class="hero">
+<div class="hero-text">
+<h2>Otimize seu PC ao máximo em Jogos</h2>
+<p>Bem-vindo ao FPS-LAB — o seu laboratório de diagnóstico, teste e comparação de desempenho para jogos. Entendemos o que trava seu FPS e mostramos caminhos claros para melhorá-lo.</p>
+<a href="#metodo" class="btn btn-primary">Conheça o Método</a>
+<a href="guia.html" class="btn btn-outline">Guia Grátis</a>
+</div>
+<!-- Large Animated Flask SVG -->
+<div class="flask-container">
+<svg width="220" height="280" viewBox="0 0 220 280" xmlns="http://www.w3.org/2000/svg">
+<!-- Flask body -->
+<path d="M70 20 L70 110 L30 220 Q25 250 55 260 L165 260 Q195 250 190 220 L150 110 L150 20 Z" fill="none" stroke="#00ff41" stroke-width="3"/>
+<!-- Flask neck top -->
+<path d="M60 20 L160 20" stroke="#00ff41" stroke-width="4" stroke-linecap="round"/>
+<!-- Green liquid with animation -->
+<path class="liquid-anim" d="M40 180 Q110 160 180 180 L165 260 Q195 250 190 220 L150 110 L70 110 L30 220 Q25 250 55 260 Z" fill="#00ff41" opacity="0.45"/>
+<path class="liquid-anim" d="M35 195 Q110 175 185 195 L165 260 Q195 250 190 220 L30 220 Q25 250 55 260 Z" fill="#00ff41" opacity="0.6"/>
+<!-- Bubbles -->
+<circle class="bubble1" cx="90" cy="200" r="4" fill="#95d5b2" opacity="0.7"/>
+<circle class="bubble2" cx="130" cy="190" r="3" fill="#95d5b2" opacity="0.7"/>
+<circle class="bubble3" cx="110" cy="210" r="5" fill="#95d5b2" opacity="0.7"/>
+<circle class="bubble1" cx="75" cy="215" r="2.5" fill="#95d5b2" opacity="0.5"/>
+<circle class="bubble2" cx="145" cy="205" r="3.5" fill="#95d5b2" opacity="0.5"/>
+<!-- Gear -->
+<g class="gear-anim" transform="translate(170, 50)">
+<circle cx="0" cy="0" r="14" fill="none" stroke="#00ff41" stroke-width="2.5"/>
+<circle cx="0" cy="0" r="6" fill="none" stroke="#00ff41" stroke-width="2"/>
+<line x1="0" y1="-18" x2="0" y2="-14" stroke="#00ff41" stroke-width="4"/>
+<line x1="12.7" y1="-12.7" x2="9.9" y2="-9.9" stroke="#00ff41" stroke-width="4"/>
+<line x1="18" y1="0" x2="14" y2="0" stroke="#00ff41" stroke-width="4"/>
+<line x1="12.7" y1="12.7" x2="9.9" y2="9.9" stroke="#00ff41" stroke-width="4"/>
+<line x1="0" y1="18" x2="0" y2="14" stroke="#00ff41" stroke-width="4"/>
+<line x1="-12.7" y1="12.7" x2="-9.9" y2="9.9" stroke="#00ff41" stroke-width="4"/>
+<line x1="-18" y1="0" x2="-14" y2="0" stroke="#00ff41" stroke-width="4"/>
+<line x1="-12.7" y1="-12.7" x2="-9.9" y2="-9.9" stroke="#00ff41" stroke-width="4"/>
+</g>
+</svg>
+</div>
+</section>
+<!-- METHOD SECTION -->
+<section id="metodo">
+<h2 class="section-title">Nosso Método</h2>
+<p class="section-subtitle">Três passos para entender e melhorar o desempenho do seu PC em jogos.</p>
+<div class="method-grid">
+<div class="method-card">
+<div class="icon">🔬</div>
+<h3>Diagnosticar</h3>
+<p>Identificamos gargalos de hardware, configurações do Windows e fatores que limitam seu FPS. Análise completa do sistema antes de qualquer ajuste.</p>
+</div>
+<div class="method-card">
+<div class="icon">🧪</div>
+<h3>Testar</h3>
+<p>Realizamos benchmarks e testes práticos com cada configuração, medindo FPS real, latência e estabilidade em cenários de jogo.</p>
+</div>
+<div class="method-card">
+<div class="icon">📊</div>
+<h3>Comparar</h3>
+<p>Comparamos resultados lado a lado para mostrar qual ajuste realmente faz diferença, com dados claros e sem achismos.</p>
+</div>
+</div>
+</section>
+<!-- CATEGORIES SECTION -->
+<section id="categorias">
+<h2 class="section-title">Categorias de Conteúdo</h2>
+<p class="section-subtitle">Tudo o que você precisa para otimizar sua experiência em jogos.</p>
+<div class="categories-grid">
+<div class="category-card">
+<h3>🖥️ Windows</h3>
+<p>Configurações do Windows que impactam diretamente o desempenho: serviços, energia, privacidade, atualizações e otimizações do sistema.</p>
+</div>
+<div class="category-card">
+<h3>⚙️ Hardware</h3>
+<p>Análise e dicas de hardware: CPU, GPU, RAM, armazenamento e periféricos. Entenda o que cada componente faz no desempenho do jogo.</p>
+</div>
+<div class="category-card">
+<h3>🎮 Configurações de Jogos</h3>
+<p>Ajustes de gráficos e configurações dentro dos jogos para maximizar FPS sem sacrificar a qualidade visual desnecessariamente.</p>
+</div>
+<div class="category-card">
+<h3>📈 Testes</h3>
+<p>Benchmarks, comparativos de hardware e análises de desempenho com metodologia transparente e resultados replicáveis.</p>
+</div>
+</div>
+</section>
+<!-- TOOLS SECTION -->
+<section class="tools-section">
+<h2 class="section-title">Ferramentas FPS-LAB</h2>
+<p class="section-subtitle">Acesse nossas ferramentas interativas para melhorar seu desempenho.</p>
+<div class="tools-grid">
+<div class="tool-card">
+<div class="icon">📊</div>
+<h3>Comparador de Hardware</h3>
+<p>Compare desempenho entre diferentes componentes de hardware e encontre a melhor opção para seu setup.</p>
+<a href="comparador.html" class="btn btn-primary">Abrir Comparador</a>
+</div>
+<div class="tool-card">
+<div class="icon">📘</div>
+<h3>Guia de Otimização</h3>
+<p>Acesse nosso guia completo com as melhores práticas para otimizar o FPS do seu PC.</p>
+<a href="guia.html" class="btn btn-primary">Abrir Guia</a>
+</div>
+</div>
+</section>
+<!-- FREE GUIDE SECTION -->
+<section id="guia">
+<div class="guide-section">
+<h2>📘 Guia Grátis de Otimização</h2>
+<p>Baixe nosso guia completo com as melhores práticas para melhorar o FPS no seu PC. Sem custo, sem pegadinha — conteúdo aberto para a comunidade.</p>
+<ul class="guide-list">
+<li>Checklist de configuração do Windows</li>
+<li>Ajustes de BIOS e energia</li>
+<li>Otimizações de driver de GPU</li>
+<li>Configurações de jogos populares</li>
+<li>Dicas de overclock seguro</li>
+</ul>
+<a href="guia.html" class="btn btn-primary">Acessar Guia Grátis</a>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div class="footer-links">
+<a href="comparador.html">Comparador</a>
+<a href="guia.html">Guia Grátis</a>
+</div>
+<p>&copy; 2026 FPS-LAB — Laboratório de Desempenho. Conteúdo aberto e gratuito.</p>
+<p style="margin-top:0.5rem; font-size:0.85rem;">Este site não coleta dados, não exibe anúncios e não utiliza rastreamento.</p>
+</footer>
+</body>
+</html>
